@@ -1,0 +1,48 @@
+GUIA RAPIDO - Migrador OneDrive -> Google Drive
+
+Abrir: de dois cliques em Abrir_Migrador.bat
+
+======================================================
+PARTE A - Chave da Microsoft (OneDrive) - so uma vez
+======================================================
+1. Entre em https://portal.azure.com com a conta Microsoft do seu OneDrive.
+2. Procure por "Registros de aplicativo" (App registrations) > "Novo registro".
+3. Nome: Migrador. Tipos de conta: escolha a opcao que inclui
+   "contas pessoais da Microsoft".
+4. Em "URI de redirecionamento": plataforma "Cliente publico/nativo
+   (Mobile and desktop)" e o endereco  http://localhost
+5. Clique em Registrar.
+6. Na tela do app, copie o "ID do aplicativo (cliente)".
+7. Menu "Permissoes de API" > Adicionar permissao > Microsoft Graph >
+   Permissoes delegadas > Files.Read.All > Adicionar.
+8. Menu "Autenticacao" > deixe "Permitir fluxos de cliente publico" = Sim.
+
+======================================================
+PARTE B - Chave do Google (Drive) - so uma vez
+======================================================
+1. Entre em https://console.cloud.google.com com a conta Google de destino.
+2. Crie um projeto novo (nome: Migrador).
+3. Menu "APIs e servicos" > "Biblioteca" > procure "Google Drive API" > Ativar.
+4. "Tela de permissao OAuth": tipo "Externo". Preencha nome do app e seu e-mail.
+   Em "Publico-alvo", clique em "Publicar app" (assim o login nao expira em 7 dias).
+   Se preferir deixar em teste, adicione seu e-mail em "Usuarios de teste".
+5. "Credenciais" > Criar credenciais > ID do cliente OAuth >
+   Tipo: "App para computador" > Criar > Baixar JSON.
+
+======================================================
+PARTE C - No programa
+======================================================
+1. Microsoft: nada a configurar (o ID do app ja vem fixo no programa).
+   Google: botao "JSON do Google..." -> "Escolher meu JSON..." (a janela tem o passo a passo).
+2. "Entrar no OneDrive" e "Entrar no Google Drive" (abre o navegador).
+   No Google vai aparecer "app nao verificado": Avancado > Acessar Migrador.
+3. "Carregar pastas do OneDrive", escolha o que migrar e a pasta de destino.
+4. "Iniciar". Pode pausar e fechar; ao abrir de novo continua de onde parou.
+
+Notas
+- O programa so le o OneDrive (nunca apaga nada la).
+- No Google ele so mexe nos arquivos que ele mesmo cria.
+- Os arquivos nao ocupam disco do PC, passam em pedacos.
+- Limite do Google: 750 GB de envio por dia. Se atingir, o programa para e
+  voce continua no dia seguinte.
+- Arquivos que falharem ficam no relatorio_falhas.csv.

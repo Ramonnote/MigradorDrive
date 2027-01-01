@@ -1,0 +1,4 @@
+requests==2.34.2
+msal==1.40.0
+google-auth==2.63.7
+google-auth-oauthlib==1.6.0

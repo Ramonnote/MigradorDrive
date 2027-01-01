@@ -1,0 +1,13 @@
+# Segredos e dados pessoais — NUNCA versionar
+config.json
+ms_token.json
+google_token.json
+google_client_secret.json
+estado.db
+relatorio_falhas.csv
+migrador.log
+
+# Ambiente / caches
+.venv/
+__pycache__/
+*.pyc
