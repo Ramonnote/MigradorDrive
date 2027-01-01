@@ -28,7 +28,7 @@ Requer Python 3.10+.
 
 - **Microsoft/OneDrive:** usa o app público do projeto (device flow: abre `microsoft.com/link` e digita o código). O login precisa ser de conta **pessoal** — OneDrive corporativo não funciona. O Client ID do app já vem fixo no programa; não há nada da Microsoft para configurar na interface.
 - **Google Drive:** o escopo pedido é o restrito `drive.file` (só arquivos/pastas criados pelo próprio programa). Opções:
-  1. o mantenedor pode embutir o `google_client_secret.json` dele ao lado do `migrador.py` (arquivo do desktop app; **não vai para o git** — está no `.gitignore`), ou
+  1. o mantenedor pode deixar o `google_client_secret.json` dele ao lado do `migrador.py`, ou
   2. cada usuário usa o próprio: no botão *JSON do Google...* da tela inicial, escolher o JSON baixado do Google Cloud (a janela traz o passo a passo, incluindo o modo Teste/testadores).
 
   Como o escopo é restrito, a pasta de destino é sempre uma pasta **criada pelo programa** na raiz do seu Drive (ex.: "Migrado do OneDrive") — basta digitar o nome no campo de destino.
@@ -43,11 +43,10 @@ Config, tokens de login, banco de estado, relatório e log vão para a pasta de 
 
 - Windows: `%LOCALAPPDATA%\MigradorDrive`
 - Linux: `$XDG_DATA_HOME/migrador-drive` (ou `~/.local/share/migrador-drive`)
-- macOS: `~/Library/Application Support/MigradorDrive`
 
-A variável de ambiente `MIGRADOR_HOME` sobrescreve esse caminho. Arquivos de versões antigas que viviam ao lado do `migrador.py` são copiados automaticamente na primeira abertura.
+A variável de ambiente `MIGRADOR_HOME` sobrescreve esse caminho. Arquivos de versões antigas que viviam ao lado do `migrador.py` são migrados automaticamente na primeira abertura.
 
-Tokens são gravados com permissão restrita (600) no Linux/macOS. **Nunca compartilhe** `ms_token.json`, `google_token.json`, `google_client_secret.json` nem `estado.db` — eles dão acesso direto às suas contas.
+Tokens são gravados com permissão restrita (600) no Linux. **Nunca compartilhe** `ms_token.json`, `google_token.json`, `google_client_secret.json` nem `estado.db` — eles dão acesso direto às suas contas.
 
 ## Observações
 
